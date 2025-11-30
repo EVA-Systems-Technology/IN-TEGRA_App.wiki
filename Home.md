@@ -12,7 +12,7 @@ O objetivo principal da aplicação é oferecer uma plataforma rápida, intuitiv
 * Henry Morikatsu Hiramatsu
 * Michel Castro
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 * Flutter 
 * Node.js
 * MySQL
