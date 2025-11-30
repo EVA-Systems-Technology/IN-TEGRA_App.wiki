@@ -90,4 +90,13 @@ Exemplo Visual:
 
 Ele define a tela de detalhes, onde o usuário visualiza informações aprofundadas sobre um produto selecionado. Ela é implementada como um StatefulWidget, pois necessita realizar uma operação assíncrona adicional ao ser criada. A página recebe o objeto Produto principal como argumento em seu construtor e renderiza instantaneamente suas informações, garantindo uma navegação sem atrasos. A imagem é exibida em destaque sobre um fundo branco, enquanto os detalhes textuais são organizados em contêineres estilizado,
 
-A principal lógica desta tela ocorre no método initState, onde é disparada uma requisição otimizada ao servidor para buscar produtos da mesma categoria, excluindo o item atual. O resultado dessa busca é gerenciado por um FutureBuilder, que exibe os itens relacionados em uma lista de rolagem horizontal ao final da página. Caso o usuário toque em um desses produtos sugeridos, o aplicativo substitui a tela atual pela nova, evitando o acúmulo desnecessário de telas na pilha de navegação e otimizando o uso de memória.
+A principal função ocorre no método initState, onde é disparada uma requisição otimizada ao servidor para buscar produtos da mesma categoria, excluindo o item atual. O resultado dessa busca é gerenciado por um FutureBuilder, que exibe os itens relacionados em uma lista de rolagem horizontal ao final da página. Caso o usuário toque em um desses produtos sugeridos, o aplicativo substitui a tela atual pela nova, evitando o acúmulo desnecessário de telas na pilha de navegação e otimizando o uso de memória.
+
+## Produto.dart
+
+Exemplo Visual:
+
+<img width="680" height="385" alt="image" src="https://github.com/user-attachments/assets/6c6c9141-63a4-4994-90fb-a1e5e7d18c26" />
+<img width="814" height="609" alt="image" src="https://github.com/user-attachments/assets/ef4737cd-c330-494e-ae40-405c468c319f" />
+
+Ele é responsável por definir estruturalmente o que compõe um produto, garantindo que informações como nome, preço e estoque sejam tratadas com o tipo de dado correto. Sua função mais importante é servir como um tradutor seguro entre a API e o aplicativo: ele recebe os dados brutos e, através do método fromJson, converte tudo para um formato que o Flutter entende, prevenindo erros caso alguma informação venha incompleta.
