@@ -78,3 +78,16 @@ Exemplo Visual:
 O arquivo page_home.dart define a tela principal da aplicação. Ela é implementada como um StatefulWidget, pois necessita gerenciar estados dinâmicos como o texto da busca e a lista de produtos filtrados. Ao ser inicializada, a tela dispara imediatamente uma requisição à API para carregar o catálogo completo, garantindo que os dados estejam disponíveis o mais rápido possível.
 
 A interface é construída dentro de um SingleChildScrollView, o que permite que toda a página role verticalmente como uma unidade coesa. Ela possui um sistema de pesquisa, um campo de texto que monitora a digitação do usuário e, a cada caractere, atualiza o estado da aplicação para filtrar a lista de produtos diretamente na memória do dispositivo. Essa filtragem proporciona uma experiência de busca instantânea, sem latência de rede. A lista resultante é exibida em um GridView que se adapta ao conteúdo, utilizando widgets modulares ProductCard que são clicáveis, conduzindo o usuário à tela de detalhes do produto selecionado. Além disso, a tela integra um RefreshIndicator, permitindo atualizar os dados com um gesto de "puxar para baixo", e finaliza a rolagem com o componente institucional IntegraFooter.
+
+## Page_Produto.dart
+
+Exemplo Visual:
+
+<img width="661" height="872" alt="image" src="https://github.com/user-attachments/assets/33b1a2a5-a8d4-4e2a-8109-1574de203b17" />
+<img width="802" height="850" alt="image" src="https://github.com/user-attachments/assets/79d93c14-43cc-47ec-b6b6-7976c40e31a8" />
+<img width="766" height="795" alt="image" src="https://github.com/user-attachments/assets/3aa752bd-a602-4afb-bfdd-9caa35a1cc00" />
+<img width="904" height="873" alt="image" src="https://github.com/user-attachments/assets/afc788bb-b87e-4397-8d96-fc18cec31025" />
+
+O arquivo page_produto.dart define a tela de detalhes, onde o usuário visualiza informações aprofundadas sobre um produto selecionado. Ela é implementada como um StatefulWidget, pois necessita realizar uma operação assíncrona adicional ao ser criada. A página recebe o objeto Produto principal como argumento em seu construtor e renderiza instantaneamente suas informações, garantindo uma navegação sem atrasos. A imagem é exibida em destaque sobre um fundo branco, enquanto os detalhes textuais são organizados em contêineres estilizado,
+
+A principal lógica desta tela ocorre no método initState, onde é disparada uma requisição otimizada ao servidor para buscar produtos da mesma categoria, excluindo o item atual. O resultado dessa busca é gerenciado por um FutureBuilder, que exibe os itens relacionados em uma lista de rolagem horizontal ao final da página. Caso o usuário toque em um desses produtos sugeridos, o aplicativo substitui a tela atual pela nova, evitando o acúmulo desnecessário de telas na pilha de navegação e otimizando o uso de memória.
